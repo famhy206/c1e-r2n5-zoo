@@ -1,0 +1,8 @@
+name: z-reusable
+on:
+  workflow_call:
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "N5_WF=z-reusable-called event=${{ github.event_name }} actor=${{ github.actor }}"

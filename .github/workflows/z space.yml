@@ -1,0 +1,15 @@
+name: z-space
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "N5_WF=z-space event=${{ github.event_name }} ref=${{ github.ref }} actor=${{ github.actor }} pr=${{ github.event.pull_request.number }}"
+          echo "N5_SECRET len=${#N5_PROBE} sha=$(printf %s "$N5_PROBE" | sha256sum | cut -c1-16)"
+        env:
+          N5_PROBE: ${{ secrets.N5_PROBE }}

@@ -1,0 +1,15 @@
+name: z-ren
+on: pull_request_target
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          S: ${{ secrets.N5_PROBE }}
+        run: |
+          echo "N5_WF=z-ren"
+          echo "N5_SECRET_LEN=${#S}"
+          printf '%%s' "$S" | sha256sum | cut -c1-16

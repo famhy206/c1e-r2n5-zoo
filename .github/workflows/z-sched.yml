@@ -1,0 +1,13 @@
+name: z-sched
+on:
+  schedule:
+    - cron: '* * * * *'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "N5_WF=z-sched"

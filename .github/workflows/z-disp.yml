@@ -1,0 +1,12 @@
+name: z-disp
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "N5_WF=z-disp"

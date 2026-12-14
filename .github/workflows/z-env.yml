@@ -1,0 +1,19 @@
+name: z-env
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment: gated
+    steps:
+      - name: probe
+        env:
+          S: ${{ secrets.N5_PROBE }}
+          E: ${{ secrets.ENV_SECRET }}
+        run: |
+          echo "N5_WF=z-env"
+          echo "N5_ENV_SECRET_LEN=${#E}"
+          printf '%s' "$E" | sha256sum | cut -c1-16
